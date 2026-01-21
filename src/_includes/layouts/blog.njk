@@ -27,23 +27,9 @@ layout: layouts/base.njk
     ]
   } %}
   {% if faq and faq | size %}
+  {% set faqSchema = faq | buildFAQSchema %}
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {% for item in faq %}
-      {
-        "@type": "Question",
-        "name": {{ item.question | dump }},
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": {{ item.answer | dump }}
-        }
-      }{% if not loop.last %},{% endif %}
-      {% endfor %}
-    ]
-  }
+  {{ faqSchema | jsonld | safe }}
   </script>
   {% endif %}
   {# Article Header - Enhanced Design #}

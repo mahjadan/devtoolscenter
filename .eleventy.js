@@ -62,6 +62,22 @@ module.exports = function (eleventyConfig) {
     return JSON.stringify(obj);
   });
 
+  // Custom filter for building FAQ schema
+  eleventyConfig.addFilter("buildFAQSchema", function (faqItems) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faqItems.map(item => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": item.answer
+        }
+      }))
+    };
+  });
+
   // Custom filter for current year
   eleventyConfig.addFilter("year", () => `${new Date().getFullYear()}`);
 
